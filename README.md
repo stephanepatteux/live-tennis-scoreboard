@@ -136,14 +136,26 @@ exposed to the browser or committed to this repo.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -r requirements.txt
 
 cp .env.example .env      # add your LIVE_TENNIS_API_KEY (Ultra) for real push
 python wsgi.py            # → http://127.0.0.1:5000
 ```
 
+On Windows PowerShell the same steps are:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env
+python wsgi.py
+```
+
+`requirements.txt` is what the board needs to run. Use `requirements-dev.txt` only when you are running the tests.
+
 - **With an Ultra key** in `.env`, the board connects to the Ultra WebSocket and
-  pushes real points.
+  pushes real points. The key stays in that untracked file. Do not commit it.
 - **With no key**, it runs in **demo mode** (simulated points) so you can preview
   the UI. Demo is not real data.
 

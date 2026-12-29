@@ -4,6 +4,10 @@ Run locally with:  python wsgi.py         (Flask dev server)
 Run in prod with:  gunicorn wsgi:app
 """
 
+from app.envfile import load_local_env
+
+load_local_env()
+
 from app import create_app
 
 app = create_app()
