@@ -5,7 +5,7 @@
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -r requirements.txt
 cp .env.example .env          # add LIVE_TENNIS_API_KEY (Ultra) for real push
 python wsgi.py                # dev server on http://127.0.0.1:5000
 ```
